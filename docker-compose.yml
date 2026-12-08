@@ -1,0 +1,30 @@
+services:
+  minha-api:
+    build: ./api
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=meubanco
+      - DB_USER=root
+      - DB_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - DB_NAME=${MYSQL_DATABASE}
+    depends_on:
+      - meubanco
+    restart: always
+
+  meubanco:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    volumes:
+      - dados-do-banco:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+
+volumes:
+  dados-do-banco:
