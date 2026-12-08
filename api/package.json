@@ -1,0 +1,8 @@
+{
+    "name": "projeto-api",
+    "dependencies": {
+        "express": "^5.2.1",
+        "mysql2": "^3.6.0"
+    },
+    "scripts": {"start": "node index.js" }
+}
