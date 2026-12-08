@@ -22,3 +22,11 @@ pool.getConnection((error, connection) =>{
     }
 });
 
+app.get('/tarefas', (req,res) => {
+    pool.query('SELECT * FROM tarefas', (err, results) => {
+        if (err) res.status(500).send('Erro no banco: ' + err.message);
+        else res.json(results);
+    });
+});
+
+app.listen(port, () => console.log(`API rodando na porta ${port}`));
