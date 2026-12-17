@@ -27,6 +27,13 @@ async function selectCustomers(){
     return res.rows;
 }
 
+async function selectCustomer(id){
+    const client = await connect();
+    const res = await client.query("SELECT * FROM clientes WHERE ID=$1", [id]);
+    return res.rows;
+}
+
 module.exports = {
-    selectCustomers
+    selectCustomers,
+    selectCustomer
 }
