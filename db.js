@@ -20,3 +20,13 @@ async function connect(){
 }
 
 connect();
+
+async function selectCustomers(){
+    const client = await connect();
+    const res = await client.query("SELECT * FROM clientes");
+    return res.rows;
+}
+
+module.exports = {
+    selectCustomers
+}
