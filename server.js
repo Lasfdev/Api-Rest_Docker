@@ -36,6 +36,11 @@ app.patch("/clientes/:id", async (req,res) => {
     res.sendStatus(200);
 })
 
+app.delete("/clientes/:id", async (req,res) => {
+    await db.updateCustomer(req.params.id);
+    res.sendStatus(204);
+})
+
 app.listen(port);
 
 console.log("Backend rodando");

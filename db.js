@@ -47,9 +47,17 @@ async function updateCustomer(id, customer){
     await client.query(sql, values);
 }
 
+async function deleteCustomer(id){
+    const client = await connect();
+    const sql = "DELETE FROM clientes WHERE id=$1";
+    const values = [id];
+    await client.query(sql, values);
+}
+
 module.exports = {
     selectCustomers,
     selectCustomer,
     insertCustomer,
-    updateCustomer
+    updateCustomer,
+    deleteCustomer
 }
