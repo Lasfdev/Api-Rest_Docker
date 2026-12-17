@@ -40,8 +40,16 @@ async function insertCustomer(customer){
     await client.query(sql,values);
 }
 
+async function updateCustomer(id, customer){
+    const client = await connect();
+    const sql = "UPDATE clientes SET nome=$1, idade=$2, uf=$3 WHERE id=$4";
+    const values = [customer.name, customer.idade, customer.uf, id];
+    await client.query(sql, values);
+}
+
 module.exports = {
     selectCustomers,
     selectCustomer,
-    insertCustomer
+    insertCustomer,
+    updateCustomer
 }
