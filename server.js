@@ -8,6 +8,8 @@ const express = require("express");
 
 const app = express();
 
+app.use(express.json());
+
 app.get("/", (req,res) => {
     res.json({
         message: "Funcionando!"    
@@ -22,6 +24,11 @@ app.get("/clientes/:id", async (req, res) => {
 app.get("/clientes", async (req, res) => {
     const clientes = await db.selectCustomers();
     res.json(clientes);
+})
+
+app.post("/clientes", async (req,res) => {
+    await db.insertCustomer(req.body);
+    res.sendStatus(201);
 })
 
 app.listen(port);

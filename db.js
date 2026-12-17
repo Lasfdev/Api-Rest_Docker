@@ -33,7 +33,15 @@ async function selectCustomer(id){
     return res.rows;
 }
 
+async function insertCustomer(customer){
+    const client = await connect();
+    const sql = "INSERT INTO clientes(nome,idade,uf) VALUES ($1,$2,$3)";
+    const values = [customer.nome, customer.idade, customer.uf];
+    await client.query(sql,values);
+}
+
 module.exports = {
     selectCustomers,
-    selectCustomer
+    selectCustomer,
+    insertCustomer
 }
